@@ -121,6 +121,21 @@ void removeDup(char s[],char ans[],int ansIdx,int i , bool map[]){
     }
 
 }
+int binarySearch(int st ,int end ,int arr[],int t){// t is target 
+    if(st > end){
+        return -1 ;
+    }
+
+    int mid = st + (end - st)/2;
+
+    if(arr[mid] == t){
+       return mid ;
+    }else if(arr[mid]> t){
+        return binarySearch(st,mid-1,arr,t);
+    }else {
+        return binarySearch(mid+1,end,arr,t);
+    }
+}
 int main(){
     return 0 ;
 }
