@@ -25,6 +25,23 @@ void push_front(struct Node** head , int val ){
         *head = newNode;
     }
 }
+void push_back(struct Node** head ,int val){
+    struct Node* newNode = createNode(val);
+
+    if(*head == NULL){
+        *head = newNode;
+        return ;
+    }else{
+        struct Node* temp = *head ;
+        while( temp ->next != NULL){
+            temp = temp ->next;
+        }
+
+        temp ->next = newNode ;
+        return ;
+    }
+
+}
 
 int main(){
     return 0 ;
