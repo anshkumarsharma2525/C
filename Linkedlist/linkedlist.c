@@ -42,6 +42,15 @@ void push_back(struct Node** head ,int val){
     }
 
 }
+void printLinkedlist(struct Node* head){
+    struct Node* temp = head ;
+
+    while(temp != NULL){
+        printf("%d->",temp->data);
+        temp = temp ->next;
+    }
+    printf("NULL\n");
+}
 
 int main(){
     return 0 ;
