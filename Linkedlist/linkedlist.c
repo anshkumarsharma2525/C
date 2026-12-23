@@ -52,6 +52,26 @@ void printLinkedlist(struct Node* head){
     printf("NULL\n");
 }
 
+void insert(struct Node** head,int val , int position){
+    struct Node* prev = *head ;
+    
+    for(int i =1 ; i < position -1 && prev != NULL ; i++){
+        
+        prev = prev ->next;
+    }
+
+    if(prev == NULL){
+        printf("invalid position\n");
+        return ;
+    }
+
+    struct Node* newNode = createNode(val);
+
+    newNode->next=prev->next;
+    prev->next = newNode;
+
+    return ;
+}
 int main(){
     return 0 ;
 }
