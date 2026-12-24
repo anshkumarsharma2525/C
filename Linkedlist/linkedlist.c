@@ -190,6 +190,20 @@ void removeNthFromLast(struct Node** head , int n){
 
 }
 
+int detectLoop(struct Node* head){
+    struct Node* sPtr = head ;
+    struct Node* fPtr = head ;
+
+    while(fPtr != NULL && fPtr ->next != NULL){
+        sPtr = sPtr->next;
+        fPtr = fPtr->next->next;
+        if(sPtr == fPtr){
+            return 1;   
+        }
+    }       
+
+    return 0 ;
+}
 int main(){
     return 0 ;
 }
