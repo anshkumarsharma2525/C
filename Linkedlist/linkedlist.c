@@ -163,6 +163,22 @@ int sizeofLL(struct Node* head ){
 
     return i ;
 }
+void reverseList(struct Node** head){
+    struct Node* prev = NULL ;
+    struct Node* curr = *head ;
+
+    while(curr != NULL){
+        struct Node* next = curr ->next;
+
+        curr->next = prev ;
+
+        prev = curr ;
+        curr = next ;
+
+    }
+
+    *head = prev ;
+}
 
 int main(){
     return 0 ;
