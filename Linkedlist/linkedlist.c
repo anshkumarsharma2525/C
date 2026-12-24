@@ -129,6 +129,26 @@ int iterativeSearch(struct Node* head ,int key){
 
     return -1 ;
 }
+int helper(struct Node* temp , int key){
+    if(temp == NULL){
+        return -1 ;
+    }
+
+    if(temp ->data == key){
+        return 0 ;
+    }
+
+    int idx = helper(temp->next , key);
+
+    if(idx == -1 ){
+        return -1 ;
+    }
+
+    return idx+1 ;
+}
+int recursiveSearch(struct Node* head , int key){
+    return helper(head,key);
+}
 
 int main(){
     return 0 ;
