@@ -149,6 +149,20 @@ int helper(struct Node* temp , int key){
 int recursiveSearch(struct Node* head , int key){
     return helper(head,key);
 }
+int sizeofLL(struct Node* head ){
+    int i = 0 ;
+    if(head == NULL){
+        return i;
+    }
+
+    struct Node* temp = head ;
+    while(temp != NULL){
+        temp = temp ->next;
+        i++;
+    }
+
+    return i ;
+}
 
 int main(){
     return 0 ;
