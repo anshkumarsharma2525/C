@@ -115,6 +115,20 @@ void pop_back(struct Node** head){
 
     return ;
 }   
+int iterativeSearch(struct Node* head ,int key){
+    struct Node* temp = head ;
+    int idx = 0 ;
+
+    while(temp != NULL){
+        if(temp ->data == key){
+            return idx ; 
+        }
+        idx++;
+        temp = temp->next;
+    }
+
+    return -1 ;
+}
 
 int main(){
     return 0 ;
