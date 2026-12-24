@@ -179,6 +179,16 @@ void reverseList(struct Node** head){
 
     *head = prev ;
 }
+void removeNthFromLast(struct Node** head , int n){
+    struct Node* prev = *head;
+
+    for(int i = 0; i < sizeofLL(*head) - n -1; i++){
+        prev = prev ->next;
+    }
+
+    prev ->next = prev->next->next;
+
+}
 
 int main(){
     return 0 ;
