@@ -72,6 +72,23 @@ void insert(struct Node** head,int val , int position){
 
     return ;
 }
+void pop_front(struct Node** head){
+    if(*head == NULL){
+        printf("LL is empty\n");
+        return ;
+    }
+
+    struct Node* temp = *head ;
+
+    *head = (*head)->next ;
+
+    temp ->next = NULL ;    
+    free(temp);
+
+    return ;
+
+}
+
 int main(){
     return 0 ;
 }
