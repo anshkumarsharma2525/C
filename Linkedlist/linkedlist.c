@@ -88,6 +88,33 @@ void pop_front(struct Node** head){
     return ;
 
 }
+void pop_back(struct Node** head){
+    if(*head == NULL ){
+        printf("LL is empty\n");
+        return ;
+    }
+
+    if((*head)->next == NULL){
+        free(*head);
+        (*head) = NULL ;
+
+        return ;
+    }
+
+    struct Node* temp = *head ;
+    struct Node* prev = NULL ;
+    
+    while(temp ->next != NULL){
+        prev = temp ;
+        temp = temp->next ;
+    }
+
+    prev->next = NULL ;
+
+    free(temp);
+
+    return ;
+}   
 
 int main(){
     return 0 ;
