@@ -204,6 +204,36 @@ int detectLoop(struct Node* head){
 
     return 0 ;
 }
+void removeCycle(struct Node* head){
+    struct Node* sPtr = head ;
+    struct Node* fPtr = head ;
+    struct Node* prev = NULL ;
+    while(fPtr != NULL && fPtr ->next != NULL){
+        sPtr = sPtr ->next;
+        fPtr = fPtr ->next ->next ;
+
+        if(sPtr == fPtr ){
+            if(sPtr == head ){
+                while(fPtr->next != sPtr){
+                    fPtr = fPtr->next;
+                }
+                fPtr ->next = NULL ;
+                return ;
+            }
+            sPtr = head ;
+            prev = fPtr ;
+            while(fPtr != sPtr ){
+                prev = fPtr ;
+                sPtr = sPtr->next ;
+                fPtr = fPtr ->next ;
+            }
+
+            prev ->next = NULL ;
+            return ;
+        }
+    }
+}
+
 int main(){
     return 0 ;
 }
