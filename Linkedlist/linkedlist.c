@@ -233,7 +233,67 @@ void removeCycle(struct Node* head){
         }
     }
 }
+struct Node* splitAtMiddle(struct Node* head){
+    struct Node* prev = NULL ;
+    struct Node* sPtr = head ;
+    struct Node* fPtr = head ;
 
+    while(fPtr != NULL && fPtr ->next != NULL){
+        prev = sPtr ;
+        sPtr = sPtr ->next; 
+        fPtr = fPtr ->next->next ;
+    }
+
+    prev ->next = NULL  ;
+
+    return sPtr ;
+}
+
+struct Node* merge(struct Node* l , struct Node* r){
+    if(l == NULL)return r ;
+    if(r == NULL)return l ;
+
+    struct Node* head = NULL ;
+    struct Node* tail = NULL ;
+
+    while(l != NULL && r != NULL){
+        struct Node* pick = NULL ;
+        if(l ->data <= r->data){
+            pick = l;
+            l = l->next ;
+        }else{
+            pick = r ;
+            r = r->next ;
+        }
+
+        if(head == NULL){
+            head =tail = pick;
+        }else{
+            tail ->next = pick ;
+            tail = pick ;
+        }
+    }
+
+    tail ->next = (l != NULL ? l : r);
+
+    return head ;
+}
+struct Node* mergeSort(struct Node* head){
+    if(head == NULL || head->next == NULL){
+        return head ;
+    }
+
+    struct Node* l = head ;
+    struct Node* r = splitAtMiddle(head) ;
+
+
+    struct Node* left = mergeSort(l);
+    struct Node* right = mergeSort(r);
+    
+
+    return merge(left,right);
+
+}
 int main(){
     return 0 ;
 }
