@@ -294,6 +294,50 @@ struct Node* mergeSort(struct Node* head){
     return merge(left,right);
 
 }
+struct Node* mergeZZ(struct Node* l , struct Node* r){
+    if(l == NULL) return r ;
+    if(r == NULL) return l ;
+
+    struct Node* head = NULL ;
+    struct Node* tail = NULL ;
+    while(l != NULL && r != NULL){
+        struct Node* nextL = l ->next;
+        struct Node* nextR = r ->next;
+        
+        if( head == NULL){
+            head = l ;
+        }
+
+        l ->next = r ;
+        r ->next = nextL;
+
+        tail = r ;
+        l = nextL;
+        r = nextR;
+
+    }
+
+    if(l == NULL){
+        tail ->next = r ;
+        tail = r ;
+    }else{
+        tail ->next = l ;
+        tail = l ; 
+    }
+
+    return head ;
+}
+struct Node* ZigZag(struct Node* head){
+    if(head == NULL || head->next == NULL){
+        return head ;
+    }
+    struct Node* right = splitAtMiddle(head);
+    reverseList(&right);
+
+    head = mergeZZ(head , right);
+
+    return head ;
+}
 int main(){
     return 0 ;
 }
