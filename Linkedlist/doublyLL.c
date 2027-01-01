@@ -7,7 +7,7 @@ struct Node{
     struct Node* prev ;
 };
 
-struct Doublylist{
+struct DoublyList{
     struct Node* head ;
     struct Node* tail ;
 };
@@ -18,4 +18,15 @@ struct Node* createNode(int data){
     newnode->next = newnode->prev = NULL ;
 
     return newnode ;
+}
+void push_front(struct DoublyList* list ,int val){
+    struct Node* newnode = createNode(val);
+
+    if(list->head == NULL){
+        list->head = list->tail = newnode ;
+    }else{
+        newnode->next = list->head ;
+        list->head->prev = newnode ;
+        list->head = newnode;
+    }
 }
