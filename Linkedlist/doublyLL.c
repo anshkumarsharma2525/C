@@ -30,3 +30,12 @@ void push_front(struct DoublyList* list ,int val){
         list->head = newnode;
     }
 }
+void printList(struct DoublyList* list) {
+    struct Node* temp = list->head;
+
+    while (temp != NULL) {
+        printf("%d<=>", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
