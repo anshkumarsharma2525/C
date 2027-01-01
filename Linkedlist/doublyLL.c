@@ -39,3 +39,18 @@ void printList(struct DoublyList* list) {
     }
     printf("NULL\n");
 }
+void pop_front(struct DoublyList* list) {
+    if (list->head == NULL) {
+        return;
+    }
+
+    struct Node* temp = list->head;
+    list->head = temp->next;
+
+    if (list->head != NULL) {
+        list->head->prev = NULL;
+    } else {
+        list->tail = NULL;
+    }
+    free(temp);
+}
